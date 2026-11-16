@@ -76,3 +76,24 @@
 }
 .about-cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
 .about-cta-btn { margin-top: 28px; padding: 16px 32px; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 12px; border-radius: 14px; }
+
+@media (max-width: 900px) {
+  .about-story-grid { grid-template-columns: 1fr; align-items: start; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+}
+@media (max-width: 640px) {
+  .about-hero { padding: calc(var(--nav-h) + 36px) 0 48px; }
+  .about-hero::before { inset: 0; opacity: .35; -webkit-mask-image: none; mask-image: none; }
+  .about-tagline { font-size: 1.15rem; }
+  .about-story { padding: 40px 0 28px; }
+  .about-story p { font-size: 1.05rem; }
+  .mission-card { padding: 24px 20px; }
+  .mission-card h2 { font-size: 1.7rem; }
+  .mission-grid { grid-template-columns: 1fr; gap: 22px; }
+  .mission-item { padding-inline: 0; }
+  .mission-item + .mission-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .4); padding-top: 22px; }
+  .facts-row { grid-template-columns: 1fr; gap: 18px; }
+  .stats-row { gap: 12px; }
+  .stats-row span { font-size: .95rem; }
+  .about-team { padding: 40px 0; }
+}
