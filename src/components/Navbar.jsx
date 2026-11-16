@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { BRAND, NAV } from "../data/content.js";
+import { useAuth } from "../auth/AuthContext.jsx";
 import { Chevron, Logo, MenuIcon, SearchIcon } from "./Icons.jsx";
 
 export default function Navbar({ onSearch, onMenu }) {
   const [open, setOpen] = useState(null); // label of the open dropdown
   const ref = useRef(null);
+  const { user, signOut } = useAuth();
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setOpen(null);
@@ -72,6 +74,27 @@ export default function Navbar({ onSearch, onMenu }) {
         </nav>
 
         <div className="tools">
+          <div className="auth-actions">
+            {user ? (
+              <>
+                <Link className="btn ghost sm" to="/profile">
+                  {user.name}
+                </Link>
+                <button type="button" className="btn lime sm" onClick={signOut}>
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link className="btn ghost sm" to="/signin">
+                  Sign in
+                </Link>
+                <Link className="btn lime sm" to="/signup">
+                  Sign up
+                </Link>
+              </>
+            )}
+          </div>
           <span className="tools-rule" aria-hidden="true" />
           <button type="button" className="icon-btn" onClick={onSearch} aria-label="Search">
             <SearchIcon />
