@@ -85,14 +85,9 @@ export default function Navbar({ onSearch, onMenu }) {
                 </button>
               </>
             ) : (
-              <>
-                <Link className="btn ghost sm" to="/signin">
-                  Sign in
-                </Link>
-                <Link className="btn lime sm" to="/signup">
-                  Sign up
-                </Link>
-              </>
+              <Link className="btn lime sm" to="/signin">
+                Sign in
+              </Link>
             )}
           </div>
           <span className="tools-rule" aria-hidden="true" />

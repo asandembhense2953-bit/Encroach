@@ -47,3 +47,4 @@
 @media (max-width: 760px) {
   .tools-rule { display: none; }
 }
+.drawer-actions:has(> :only-child) { grid-template-columns: 1fr; }

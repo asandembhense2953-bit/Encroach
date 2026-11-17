@@ -38,14 +38,9 @@ export default function Drawer({ onClose }) {
               </button>
             </>
           ) : (
-            <>
-              <Link className="btn lime" to="/signin" onClick={onClose}>
-                Sign in
-              </Link>
-              <Link className="btn ghost" to="/signup" onClick={onClose}>
-                Sign up
-              </Link>
-            </>
+            <Link className="btn lime" to="/signin" onClick={onClose}>
+              Sign in
+            </Link>
           )}
         </div>
         <nav className="drawer-nav" aria-label="Menu">
