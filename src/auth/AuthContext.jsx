@@ -1,30 +1,48 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import * as api from "./authApi.js";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import * as api from "./api.js";
 
 const AuthContext = createContext(null);
 
 // Holds the signed-in user for the whole site. Pages read it with useAuth().
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => api.getSession());
+  const [user, setUser] = useState(null);
+  const [ready, setReady] = useState(!api.getToken());
 
-  const signIn = useCallback(async (email, password) => {
-    const u = await api.signIn(email, password);
-    setUser(u);
-    return u;
+  // After a page refresh, ask the backend who the saved token belongs to
+  useEffect(() => {
+    if (!api.getToken()) return;
+    api
+      .get("/users/me")
+      .then((d) => setUser(d.user))
+      .catch(() => api.setToken(null))
+      .finally(() => setReady(true));
   }, []);
 
-  const signOut = useCallback(async () => {
-    await api.signOut();
+  const startSession = useCallback((data) => {
+    api.setToken(data.token);
+    setUser(data.user);
+    return data;
+  }, []);
+
+  const signIn = useCallback(async (email, password) => startSession(await api.post("/auth/signin", { email, password })), [startSession]);
+
+  const signOut = useCallback(() => {
+    api.setToken(null);
     setUser(null);
   }, []);
 
   const updateProfile = useCallback(async (details) => {
-    const u = await api.updateProfile(user.id, details);
-    setUser(u);
-    return u;
-  }, [user]);
+    const d = await api.put("/users/me", details);
+    setUser(d.user);
+    return d.user;
+  }, []);
 
-  const value = useMemo(() => ({ user, signIn, signOut, updateProfile }), [user, signIn, signOut, updateProfile]);
+  const refreshUser = useCallback(async () => setUser((await api.get("/users/me")).user), []);
+
+  const value = useMemo(
+    () => ({ user, ready, signIn, signOut, startSession, updateProfile, refreshUser }),
+    [user, ready, signIn, signOut, startSession, updateProfile, refreshUser]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

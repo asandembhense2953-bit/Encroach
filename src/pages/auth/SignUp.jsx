@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { DEMO, signUp } from "../../auth/authApi.js";
-import { checkEmail, checkName, checkPassword, checkPhone } from "../../auth/validate.js";
+import * as api from "../../auth/api.js";
+import { checkEmail, checkName, checkPassword, checkPhone, cleanPhone } from "../../auth/validate.js";
 import AuthShell from "./AuthShell.jsx";
 import Field from "./Field.jsx";
 
@@ -24,15 +24,19 @@ export default function SignUp() {
   const [values, setValues] = useState(EMPTY);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
+  const [serverErrors, setServerErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
-  const errors = submitted ? validate(values) : {};
+  const errors = { ...(submitted ? validate(values) : {}), ...serverErrors };
   const bind = (name, type = "text", autoComplete) => ({
     id: `signup-${name}`,
     type,
     autoComplete,
     value: values[name],
-    onChange: (e) => setValues({ ...values, [name]: e.target.value }),
+    onChange: (e) => {
+      setServerErrors({});
+      setValues({ ...values, [name]: e.target.value });
+    },
     "aria-invalid": errors[name] ? "true" : undefined,
     "aria-describedby": errors[name] ? `signup-${name}-error` : undefined,
   });
@@ -44,17 +48,19 @@ export default function SignUp() {
     if (Object.keys(validate(values)).length) return;
     setBusy(true);
     try {
-      const { email, token } = await signUp(values);
-      navigate("/check-email", { state: { email, token } });
+      const { name, surname, email, address, password } = values;
+      const res = await api.post("/auth/signup", { name, surname, email, address, password, cellphone: cleanPhone(values.cellphone) });
+      navigate("/verify-otp", { state: { email: res.email } });
     } catch (err) {
-      setFormError(err.message === "exists" ? "An account with this email already exists. Try signing in instead." : "Something went wrong. Please try again.");
+      if (err.fields && Object.keys(err.fields).length) setServerErrors(err.fields);
+      setFormError(err.message);
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <AuthShell eyebrow="JOIN US" title="Sign up" intro="Create your account. We will email you a link to confirm it." wide>
+    <AuthShell eyebrow="JOIN US" title="Sign up" intro="Create your account. We will email you a 6 digit code to confirm it." wide>
       <form className="auth-form two" onSubmit={submit} noValidate>
         <Field id="signup-name" label="Name" error={errors.name}>
           <input {...bind("name", "text", "given-name")} autoFocus />
@@ -71,7 +77,7 @@ export default function SignUp() {
         <Field id="signup-address" label="Address (optional)" wide>
           <input {...bind("address", "text", "street-address")} />
         </Field>
-        <Field id="signup-password" label="Password" error={errors.password} hint="At least 8 characters.">
+        <Field id="signup-password" label="Password" error={errors.password} hint="At least 8 characters, with a capital letter, a small letter and a number.">
           <input {...bind("password", "password", "new-password")} />
         </Field>
         <Field id="signup-confirm" label="Confirm password" error={errors.confirm}>
@@ -90,7 +96,6 @@ export default function SignUp() {
         <p className="auth-alt wide">
           Already have an account? <Link to="/signin">Sign in</Link>
         </p>
-        {DEMO && <p className="demo-note wide">Demo mode: your details are saved in this browser only, and no real email is sent yet.</p>}
       </form>
     </AuthShell>
   );

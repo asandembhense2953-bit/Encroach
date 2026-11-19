@@ -23,8 +23,8 @@ export default function Drawer({ onClose }) {
         <div className="drawer-actions">
           {user ? (
             <>
-              <Link className="btn lime" to="/profile" onClick={onClose}>
-                My profile
+              <Link className="btn lime" to={user.role === "user" ? "/profile" : "/admin"} onClick={onClose}>
+                {user.role === "user" ? "My profile" : "Dashboard"}
               </Link>
               <button
                 type="button"
@@ -38,9 +38,14 @@ export default function Drawer({ onClose }) {
               </button>
             </>
           ) : (
-            <Link className="btn lime" to="/signin" onClick={onClose}>
-              Sign in
-            </Link>
+            <>
+              <Link className="btn lime" to="/signin" onClick={onClose}>
+                Sign in
+              </Link>
+              <Link className="btn ghost" to="/signup" onClick={onClose}>
+                Sign up
+              </Link>
+            </>
           )}
         </div>
         <nav className="drawer-nav" aria-label="Menu">

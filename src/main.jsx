@@ -13,6 +13,7 @@ import "./styles/services.css";
 import "./styles/news.css";
 import "./styles/projects.css";
 import "./styles/auth.css";
+import "./styles/portal.css";
 
 
 createRoot(document.getElementById("root")).render(

@@ -1,6 +1,6 @@
 # Encroach website
 
-React (Vite) front end for Encroach Business Solutions and Projects. Front end only: there is no backend yet. Sign in, sign up and the profile work in demo mode (see "Sign in and sign up" below), and search is a demo screen.
+React (Vite) front end for Encroach Business Solutions and Projects. The backend (Node, Express, MySQL) is in the `server/` folder. See "Run the whole system" below. Search is a demo screen.
 
 ## Run it
 
@@ -18,9 +18,9 @@ Needs Node 18 or newer. When you host the build, set the host to send every URL 
 | --- | --- |
 | Home (`/`) | Built: hero, intro, services, how we work, news, call to action |
 | About, Services, Delivered Projects, News, Contact | Built |
-| Sign in (`/signin`), Sign up (`/signup`) | Built |
-| Check your email (`/check-email`), Email confirmed (`/confirm-email`), Forgot password (`/forgot-password`) | Built |
-| My profile (`/profile`) | Built. Only for signed-in users: name, surname, cellphone number, address (all editable) and email (read only) |
+| Sign in, Sign up, Verify OTP, Forgot password, Change password | Built, connected to the backend |
+| My profile (`/profile`) | Students only. Tabs: My details, Institutions, Programmes for me, My applications (with progress, admin comments and document upload) |
+| Admin (`/admin`) | Admins and the super admin. Dashboard, Internships and learnerships, Applications (review, accept, reject), Admins (super admin only) |
 | Careers, Gallery | Show a "Coming soon" page on purpose |
 | Any other address | Shows a "Page not found" page |
 
@@ -32,14 +32,26 @@ Every page gets the navbar and footer from `src/components/Layout.jsx`.
 2. Add one line to `src/App.jsx`: `<Route path="about" element={<About />} />`
 3. Put its text in `src/data/content.js`.
 
-## Sign in and sign up
-The Sign in and Sign up buttons are in the top bar and in the side menu. They open real pages, not pop-ups.
+## Run the whole system
 
-The steps are: Sign up, then Check your email, then the link in the email opens Email confirmed, then Sign in, then My profile.
+1. Start XAMPP and turn on MySQL (and Apache if you want phpMyAdmin).
+2. Backend: `cd server`, `npm install`, copy `.env.example` to `.env` and fill it in (database password, JWT_SECRET, OTP_SECRET, super admin email and password). Then:
+   ```bash
+   npm run db:setup       # creates the database, tables and indexes
+   npm run db:seed        # roles, institutions, the one super admin  (use db:seed:demo to also add test data)
+   npm start              # http://localhost:4000/api
+   ```
+3. Front end (in the main folder): `npm install`, `npm run dev`. It talks to `http://localhost:4000/api`. For the live site, build with `VITE_API_URL=https://your-api-host/api npm run build`, and add the website address to `CORS_ORIGINS` in `server/.env`.
 
-**Demo mode.** All the code that would talk to the backend is in one file: `src/auth/authApi.js`. For now it saves to the browser (localStorage), no password is stored, no real email is sent, and any password works for a confirmed account. The Check your email page shows a "Confirm my email" button as a stand-in for the link in the email. Each function in that file has a note saying which backend endpoint replaces it. When the backend is ready, change those functions and set `DEMO` to `false`; the pages do not change.
+**Email.** In `server/.env`, `MAIL_MODE=file` saves each email as a file in `server/outbox/` (good for testing, the OTP code is inside). `MAIL_MODE=smtp` sends real email through your SMTP settings.
 
-Other auth files: `src/auth/AuthContext.jsx` (who is signed in), `src/auth/RequireAuth.jsx` (keeps signed-out visitors off My profile), `src/auth/validate.js` (the form checks), `src/pages/auth/` (the pages).
+**Important:** keep the quotes around `SUPERADMIN_PASSWORD="..."` in `.env`, otherwise a `#` in the password is cut off.
+
+**Hosting.** GitHub Pages can only host the React front end. The `server/` backend and MySQL need a separate host.
+
+Tests: `cd server && npm run db:setup && npm run db:seed:demo && npm test`.
+
+Front end auth files: `src/auth/api.js` (all calls to the backend), `AuthContext.jsx`, `RequireAuth.jsx`, `validate.js`.
 
 ## Edit the content
 
@@ -59,7 +71,8 @@ Social links are `#` for now. Replace them with the real company pages.
 ## Next steps
 
 - Replace the sample logo in `src/components/Icons.jsx` and `public/favicon.svg` with the official file if it differs.
-- Build the backend: sign up with a confirmation email, sign in, profile load and save. Then replace the stand-in in `src/auth/authApi.js`.
+- Qualification check is a stand-in: it reads the `qualification_records` table. Replace it with the real source once we know how Encroach holds this data.
+- Encrypt ID numbers at rest (POPIA).
 - Replace the sample news stories and Home page sample text with real content.
 - Replace the `#` social links with the real company pages.
 - Confirm which contact emails are correct (the footer, contact page and mentor file differ slightly).

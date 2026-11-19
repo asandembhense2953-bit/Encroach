@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { BRAND, NAV } from "../data/content.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { Chevron, Logo, MenuIcon, SearchIcon } from "./Icons.jsx";
 
 export default function Navbar({ onSearch, onMenu }) {
-  const [open, setOpen] = useState(null); // label of the open dropdown
+  const [open, setOpen] = useState(null); // label of the open dropdown, or "account"
   const ref = useRef(null);
   const { user, signOut } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setOpen(null);
@@ -76,18 +77,49 @@ export default function Navbar({ onSearch, onMenu }) {
         <div className="tools">
           <div className="auth-actions">
             {user ? (
-              <>
-                <Link className="btn ghost sm" to="/profile">
-                  {user.name}
-                </Link>
-                <button type="button" className="btn lime sm" onClick={signOut}>
-                  Sign out
+              <div className="avatar-wrap">
+                <button
+                  type="button"
+                  className="avatar"
+                  aria-label="Account menu"
+                  aria-haspopup="true"
+                  aria-expanded={open === "account"}
+                  onClick={() => setOpen(open === "account" ? null : "account")}
+                >
+                  {(user.name?.[0] || "") + (user.surname?.[0] || "")}
                 </button>
-              </>
+                {open === "account" && (
+                  <div className="avatar-menu">
+                    <div className="who">
+                      {user.name} {user.surname}
+                      <br />
+                      {user.email}
+                    </div>
+                    <Link to={user.role === "user" ? "/profile" : "/admin"} onClick={() => setOpen(null)}>
+                      {user.role === "user" ? "My profile" : "Dashboard"}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(null);
+                        signOut();
+                        navigate("/");
+                      }}
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
-              <Link className="btn lime sm" to="/signin">
-                Sign in
-              </Link>
+              <>
+                <Link className="btn ghost sm" to="/signin">
+                  Sign in
+                </Link>
+                <Link className="btn lime sm" to="/signup">
+                  Sign up
+                </Link>
+              </>
             )}
           </div>
           <span className="tools-rule" aria-hidden="true" />
