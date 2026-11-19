@@ -9,9 +9,9 @@
 .tabs a{padding:10px 16px;color:#9fb0c8;text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
 .tabs a.active{color:#fff;border-color:var(--lime)}
 .tabs a:hover{color:#fff}
-.card{background:var(--navy-800);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:4px 0;color:#c4d0e2}
+.portal .card{background:var(--navy-800);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.portal .card h3{margin:0 0 6px;font-size:1.05rem}
+.portal .card p{margin:4px 0;color:#c4d0e2}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .meta{color:#9fb0c8;font-size:.9rem}

@@ -99,28 +99,6 @@ export const SERVICES = {
   cta: { label: "View all services", to: "/services" },
 };
 
-export const TESTIMONIALS = {
-  eyebrow: "TESTIMONIALS",
-  title: "What our clients say",
-  items: [
-    {
-      quote: "Encroach transformed our outdated network infrastructure into a secure, lightning-fast backbone. Their team was professional, on time, and gave us peace of mind.",
-      name: "Thabo Mkhize",
-      role: "CEO, Kinno's (Newcastle)",
-    },
-    {
-      quote: "The custom inventory management software they built saved us over R800k in the first year. Their cyber security audit also prevented a major breach. 10/10 service!",
-      name: "Naledi Khumalo",
-      role: "Operations Director, Cape Agri Co-op",
-    },
-    {
-      quote: "DevOps transformation + full office cabling done in record time. Their team understood our business needs better than anyone else we've worked with.",
-      name: "Dr. Sipho Dlamini",
-      role: "IT Manager, Netcare Hospitals",
-    },
-  ],
-};
-
 export const PROCESS = {
   eyebrow: "HOW WE WORK",
   title: "A simple way to get results",
