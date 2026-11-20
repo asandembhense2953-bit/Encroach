@@ -39,7 +39,7 @@ async function sendMail({ to, subject, html, text }) {
     }
     return true;
   } catch (err) {
-    console.error('Email failed:', err.message);
+    console.error('Email failed:', err.message || err.code || err.errors?.map((e) => e.message || e.code).join(', ') || err);
     return false;
   }
 }
