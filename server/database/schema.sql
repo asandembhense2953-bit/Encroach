@@ -1,8 +1,7 @@
 -- Encroach database (MySQL / MariaDB, works in XAMPP)
 -- Run with:  npm run db:setup     (or import this file in phpMyAdmin)
 
-CREATE DATABASE IF NOT EXISTS encroach CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE encroach;
+
 
 -- Drop in reverse order so the script can be run again on a test database
 DROP TABLE IF EXISTS audit_log;
