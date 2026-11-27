@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext.jsx";
 import { checkEmail } from "../../auth/validate.js";
+import PasswordField from "../../components/PasswordField.jsx";
 import AuthShell from "./AuthShell.jsx";
 import Field from "./Field.jsx";
 
@@ -26,9 +27,8 @@ export default function SignIn() {
     try {
       const data = await signIn(email.trim(), password);
       if (data.user.mustChangePassword) return navigate("/change-password", { replace: true });
-      // Admins and the super admin go to the dashboard, students to their profile
-      const from = location.state?.from;
-      navigate(data.redirect === "/admin" ? "/admin" : from || "/profile", { replace: true });
+                 const destination = ["admin", "super_admin"].includes(data.user.role) ? "/admin" : "/profile";
+      navigate(destination, { replace: true });
     } catch (err) {
       if (err.code === "EMAIL_NOT_VERIFIED") return navigate("/verify-otp", { state: { email: email.trim().toLowerCase() } });
       setFormError(err.message);
@@ -43,9 +43,14 @@ export default function SignIn() {
         <Field id="signin-email" label="Email" error={errors.email}>
           <input id="signin-email" type="email" autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={errors.email ? "true" : undefined} aria-describedby={errors.email ? "signin-email-error" : undefined} />
         </Field>
-        <Field id="signin-password" label="Password" error={errors.password}>
-          <input id="signin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={errors.password ? "true" : undefined} aria-describedby={errors.password ? "signin-password-error" : undefined} />
-        </Field>
+
+        <PasswordField value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+        {errors.password && (
+          <p className="form-error" role="alert">
+            {errors.password}
+          </p>
+        )}
+
         {formError && (
           <p className="form-error" role="alert">
             {formError}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import * as api from "../../auth/api.js";
 import { checkEmail, checkPassword } from "../../auth/validate.js";
+import PasswordField from "../../components/PasswordField.jsx";
 import AuthShell from "./AuthShell.jsx";
 import Field from "./Field.jsx";
 
@@ -60,14 +61,25 @@ export default function ForgotPassword() {
   }
 
   if (step === 2) {
+    const passwordError = submitted ? checkPassword(password) : "";
     return (
       <AuthShell eyebrow="CHECK YOUR EMAIL" title="Choose a new password" intro={`If ${email} has an account, we sent it a 6 digit code.`}>
         <form className="auth-form" onSubmit={reset} noValidate>
           <Field id="reset-code" label="6 digit code" error={submitted && !/^\d{6}$/.test(code) ? "Enter the 6 digit code." : ""}>
             <input id="reset-code" className="otp-input" inputMode="numeric" maxLength={6} autoComplete="one-time-code" autoFocus value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} />
           </Field>
-          <Field id="reset-password" label="New password" error={submitted ? checkPassword(password) : ""} hint="At least 8 characters, with a capital letter, a small letter and a number.">
-            <input id="reset-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Field id="reset-password" label="New password" error={passwordError} hint="At least 8 characters, with a capital letter, a small letter and a number.">
+            <PasswordField
+              id="reset-password"
+              label=""
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
+              showStrength
+              required={false}
+              ariaInvalid={passwordError ? "true" : undefined}
+              ariaDescribedby={passwordError ? "reset-password-error" : undefined}
+            />
           </Field>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button type="submit" className="contact-send" disabled={busy}>{busy ? "Saving..." : "Change password"}</button>

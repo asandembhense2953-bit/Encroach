@@ -47,3 +47,42 @@
 @media (max-width: 760px) {
   .tools-rule { display: none; }
 }
+.drawer-actions:has(> :only-child) { grid-template-columns: 1fr; }
+/* ---------- password field ---------- */
+.pw-field { display: grid; gap: 6px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { width: 100%; padding-right: 48px; }
+.pw-toggle { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .75; cursor: pointer; }
+.pw-toggle:hover, .pw-toggle:focus-visible { opacity: 1; background: rgba(255, 255, 255, .1); }
+.pw-toggle svg { width: 20px; height: 20px; }
+
+.pw-strength { --tone: rgba(255, 255, 255, .5); display: grid; gap: 6px; }
+.pw-meter { height: 6px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .15); }
+.pw-meter i { display: block; height: 100%; width: calc(var(--level, 0) * 25%); border-radius: 3px; background: var(--tone); transition: width .35s ease, background-color .35s ease; }
+.pw-label { margin: 0; font-size: .85rem; color: var(--tone); transition: color .35s ease; }
+.pw-strength.weak   { --tone: #ff5c6c; }
+.pw-strength.fair   { --tone: #ffa73a; }
+.pw-strength.good   { --tone: #c6e22b; }
+.pw-strength.strong { --tone: #3ddc6b; }
+.pw-strength.weak .pw-meter i { animation: pw-shake .3s; }
+
+@keyframes pw-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pw-meter i, .pw-label { transition: none; }
+  .pw-strength.weak .pw-meter i { animation: none; }
+}
+
+/* password field: match the other inputs and make the eye visible */
+.pw-field label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 1.05rem; color: #fff; }
+.pw-wrap input {
+  width: 100%;
+  padding: 14px 52px 14px 16px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 8px;
+  background: rgba(8, 24, 78, .9);
+  color: #fff;
+  font: inherit;
+  outline: none;
+}
+.pw-wrap input:focus { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(132, 220, 22, .45); }
+.pw-toggle { color: #fff; opacity: .85; }

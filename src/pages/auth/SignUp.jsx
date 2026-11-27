@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import * as api from "../../auth/api.js";
 import { checkEmail, checkName, checkPassword, checkPhone, cleanPhone } from "../../auth/validate.js";
+import PasswordField from "../../components/PasswordField.jsx";
 import AuthShell from "./AuthShell.jsx";
 import Field from "./Field.jsx";
 
@@ -78,10 +79,36 @@ export default function SignUp() {
           <input {...bind("address", "text", "street-address")} />
         </Field>
         <Field id="signup-password" label="Password" error={errors.password} hint="At least 8 characters, with a capital letter, a small letter and a number.">
-          <input {...bind("password", "password", "new-password")} />
+          <PasswordField
+            id="signup-password"
+            label=""
+            value={values.password}
+            onChange={(e) => {
+              setServerErrors({});
+              setValues({ ...values, password: e.target.value });
+            }}
+            autoComplete="new-password"
+            showStrength
+            required={false}
+            ariaInvalid={errors.password ? "true" : undefined}
+            ariaDescribedby={errors.password ? "signup-password-error" : undefined}
+          />
         </Field>
         <Field id="signup-confirm" label="Confirm password" error={errors.confirm}>
-          <input {...bind("confirm", "password", "new-password")} />
+          <PasswordField
+            id="signup-confirm"
+            label=""
+            name="confirm"
+            value={values.confirm}
+            onChange={(e) => {
+              setServerErrors({});
+              setValues({ ...values, confirm: e.target.value });
+            }}
+            autoComplete="new-password"
+            required={false}
+            ariaInvalid={errors.confirm ? "true" : undefined}
+            ariaDescribedby={errors.confirm ? "signup-confirm-error" : undefined}
+          />
         </Field>
         {formError && (
           <p className="form-error wide" role="alert">
