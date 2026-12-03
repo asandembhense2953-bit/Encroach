@@ -49,7 +49,7 @@ export default function ProfileDetails() {
       </div>
       {msg && <p className="msg-ok" role="status">{msg}</p>}
       <div className="row inline-form">
-        <button className="contact-send" disabled={busy}>{busy ? "Saving..." : "Save changes"}</button>
+        <button className="btn lime" disabled={busy}>{busy ? "Saving..." : "Save changes"}</button>
         <button type="button" className="btn ghost" onClick={() => { signOut(); navigate("/"); }}>Sign out</button>
       </div>
     </form>
