@@ -26,6 +26,16 @@ export function AuthProvider({ children }) {
 
   const signIn = useCallback(async (email, password) => startSession(await api.post("/auth/signin", { email, password })), [startSession]);
 
+  // Creates the account. If the backend sends back a token, the person is signed in straight away.
+  const signUp = useCallback(
+    async (details) => {
+      const data = await api.post("/auth/signup", details);
+      if (data?.token && data?.user) startSession(data);
+      return data;
+    },
+    [startSession]
+  );
+
   const signOut = useCallback(() => {
     api.setToken(null);
     setUser(null);
@@ -40,8 +50,8 @@ export function AuthProvider({ children }) {
   const refreshUser = useCallback(async () => setUser((await api.get("/users/me")).user), []);
 
   const value = useMemo(
-    () => ({ user, ready, signIn, signOut, startSession, updateProfile, refreshUser }),
-    [user, ready, signIn, signOut, startSession, updateProfile, refreshUser]
+    () => ({ user, ready, signIn, signUp, signOut, startSession, updateProfile, refreshUser }),
+    [user, ready, signIn, signUp, signOut, startSession, updateProfile, refreshUser]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

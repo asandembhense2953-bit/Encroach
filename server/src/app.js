@@ -8,10 +8,19 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const app = express();
 app.set('trust proxy', 1);
 
+// While developing, any localhost port is allowed, so Vite switching ports never breaks sign up.
+// In production (NODE_ENV=production) only the origins listed in CORS_ORIGINS are allowed.
+const isLocalhost = (origin) => /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
+
 app.use(helmet());
 app.use(cors({
-  origin: (origin, cb) => (!origin || config.corsOrigins.includes(origin) ? cb(null, true) : cb(new Error('Origin not allowed'))),
+  origin: (origin, cb) => {
+    const ok = !origin || config.corsOrigins.includes(origin) || (!config.isProd && isLocalhost(origin));
+    if (!ok) console.log('CORS blocked:', origin, '| allowed list:', config.corsOrigins);
+    return ok ? cb(null, true) : cb(new Error('Origin not allowed'));
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/api', general);

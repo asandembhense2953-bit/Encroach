@@ -9,6 +9,7 @@
     "db:setup": "node database/setup.js",
     "db:seed": "node database/seed.js",
     "db:seed:demo": "node database/seed.js --demo",
+    "create-test-user": "node database/create-test-user.js",
     "test": "node --test test/api.test.js"
   },
   "license": "UNLICENSED",
@@ -25,7 +26,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "mysql2": "^3.24.6",
-    "nodemailer": "^10.6.0",
+    "nodemailer": "^10.6.1",
     "zod": "^4.6.7"
   }
 }

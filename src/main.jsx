@@ -14,11 +14,11 @@ import "./styles/news.css";
 import "./styles/projects.css";
 import "./styles/auth.css";
 import "./styles/portal.css";
-
+import "./styles/dashboard.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <App />
       </AuthProvider>
