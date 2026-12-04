@@ -26,7 +26,9 @@
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .filters input,.filters select,.portal select,.portal textarea,.portal .field input{background:var(--navy-700);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 12px;font:inherit}
 .portal textarea{width:100%;min-height:90px}
+.portal select{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
 .portal .field select,.portal .field textarea{width:100%}
+.portal select option,.portal .field select option{background:var(--navy-700);color:#fff}
 .form-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .form-grid .wide{grid-column:1/-1}
 .table-wrap{overflow-x:auto}
@@ -72,3 +74,4 @@ table.t a{color:var(--lime)}
 .portal .tabs a{color:#9fb0c8}
 .portal .tabs a.active,.portal .tabs a:hover{color:#fff}
 .portal .btn.lime,.portal a.btn.lime{color:var(--navy-900)}
+.portal .btn.lime[disabled]{opacity:.55;cursor:not-allowed;filter:none}
